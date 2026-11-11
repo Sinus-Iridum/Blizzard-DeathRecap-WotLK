@@ -1,0 +1,263 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
+..\..\FrameXML\UI.xsd">
+	<Script file="Blizzard_DeathRecap.lua"/>
+	
+	<Frame name="DeathRecapEntryTemplate" virtual="true">
+		<Size x="348" y="32"/>
+		<Frames>
+			<Frame name="$parentDamageInfo" parentKey="DamageInfo">
+				<Anchors>
+					<Anchor point="TOPLEFT" x="0" y="0"/>
+					<Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMLEFT" x="100" y="0"/>
+				</Anchors>
+				<Layers>
+					<Layer level="ARTWORK">
+						<FontString name="$parentAmount" parentKey="Amount" inherits="GameFontNormalRight" setAllPoints="true" justifyH="RIGHT" justifyV="CENTER">
+							<Size x="0" y="32"/>
+							<Anchors>
+								<Anchor point="TOPRIGHT" x="0" y="0"/>
+							</Anchors>
+							<Color r="0.75" g="0.05" b="0.05" a="1"/>
+						</FontString>
+						<FontString name="$parentAmountLarge" parentKey="AmountLarge" inherits="SystemFont_Shadow_Large2" setAllPoints="true" justifyH="RIGHT" justifyV="CENTER" hidden="true">
+							<Size x="0" y="32"/>
+							<Anchors>
+								<Anchor point="TOPRIGHT" x="0" y="0"/>
+							</Anchors>
+							<Color r="1.0" g="0.07" b="0.07" a="1"/>
+						</FontString>
+					</Layer>
+				</Layers>
+				<Scripts>
+					<OnLoad>
+						local entry = self:GetParent()
+						local frame = entry:GetParent()
+						if not frame.DeathRecapEntry then
+							frame.DeathRecapEntry = {}
+						end
+						table.insert(frame.DeathRecapEntry, entry)
+					</OnLoad>
+					<OnEnter function="DeathRecapFrame_Amount_OnEnter"/>
+					<OnLeave function="GameTooltip_Hide"/>	
+				</Scripts>
+			</Frame>
+			<Frame name="$parentSpellInfo" parentKey="SpellInfo">
+				<Anchors>
+					<Anchor point="TOPLEFT" relativeTo="$parentDamageInfo" relativePoint="TOPRIGHT" x="16" y="0"/>
+					<Anchor point="BOTTOMRIGHT" x="0" y="0"/>
+				</Anchors>
+				<Layers>
+					<Layer level="ARTWORK">
+						<Texture name="$parentIcon" parentKey="Icon">
+							<Size x="32" y="32"/>
+							<Anchors>
+								<Anchor point="LEFT" x="0" y="0"/>
+							</Anchors>
+						</Texture>
+						<FontString parentKey="Name" inherits="GameFontNormal" justifyH="LEFT" justifyV="BOTTOM">
+							<Anchors>
+								<Anchor point="BOTTOMLEFT" relativeTo="$parentIcon" relativePoint="RIGHT" x="8" y="1"/>
+								<Anchor point="TOPRIGHT" x="0" y="0"/>
+							</Anchors>
+						</FontString>
+						<FontString parentKey="Caster" inherits="SystemFont_Shadow_Small" justifyH="LEFT" justifyV="TOP">
+							<Anchors>
+								<Anchor point="TOPLEFT" relativeTo="$parentIcon" relativePoint="RIGHT" x="8" y="-2"/>
+								<Anchor point="BOTTOMRIGHT" x="0" y="0"/>
+							</Anchors>
+							<Color r="0.5" g="0.5" b="0.5" a="1"/>
+						</FontString>
+					</Layer>
+					<Layer level="OVERLAY">
+						<Texture parentKey="IconBorder" file="Interface\AddOns\!Blizzard_DeathRecap\compat\Interface\Durability\DeathRecap">
+							<Size x="36" y="36"/>
+							<TexCoords left="0.583984" right="0.654297" top="0.00390625" bottom="0.144531"/>
+							<Anchors>
+								<Anchor point="CENTER" relativeTo="$parentIcon"/>
+							</Anchors>
+						</Texture>
+					</Layer>
+				</Layers>
+				<Scripts>
+					<OnEnter function="DeathRecapFrame_Spell_OnEnter"/>
+					<OnLeave function="GameTooltip_Hide"/>
+				</Scripts>
+			</Frame>
+		</Frames>
+	</Frame>
+
+	<Frame name="DeathRecapFrame" frameStrata="HIGH" movable="true" clampedToScreen="true" parent="UIParent" hidden="true">
+		<Size x="380" y="326"/>
+		<Anchors>
+			<Anchor point="CENTER"/>
+		</Anchors>
+		<Layers>
+			<Layer level="BORDER">
+				<Texture name="$parentBorderTopLeft" file="Interface\AddOns\!Blizzard_DeathRecap\compat\Interface\RaidFrame\RaidBorder-UpperLeft">
+					<Size x="32" y="32"/>
+					<Anchors>
+						<Anchor point="TOPLEFT" x="-5" y="0"/>
+					</Anchors>
+				</Texture>
+				<Texture name="$parentBorderTopRight" file="Interface\AddOns\!Blizzard_DeathRecap\compat\Interface\RaidFrame\RaidBorder-UpperRight">
+					<Size x="32" y="32"/>
+					<Anchors>
+						<Anchor point="TOPRIGHT" x="5" y="0"/>
+					</Anchors>
+				</Texture>
+				<Texture name="$parentBorderBottomLeft" file="Interface\AddOns\!Blizzard_DeathRecap\compat\Interface\RaidFrame\RaidBorder-BottomLeft">
+					<Size x="32" y="32"/>
+					<Anchors>
+						<Anchor point="BOTTOMLEFT" x="-5" y="0"/>
+					</Anchors>
+				</Texture>
+				<Texture name="$parentBorderBottomRight" file="Interface\AddOns\!Blizzard_DeathRecap\compat\Interface\RaidFrame\RaidBorder-BottomRight">
+					<Size x="32" y="32"/>
+					<Anchors>
+						<Anchor point="BOTTOMRIGHT" x="5" y="0"/>
+					</Anchors>
+				</Texture>
+				<Texture name="$parentBorderTop" file="Interface\AddOns\!Blizzard_DeathRecap\compat\Interface\RaidFrame\RaidBorder-UpperMiddle" horizTile="true">
+					<Size x="0" y="16"/>
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeTo="$parentBorderTopLeft" relativePoint="TOPRIGHT" x="0" y="1"/>
+						<Anchor point="TOPRIGHT" relativeTo="$parentBorderTopRight" relativePoint="TOPLEFT" x="0" y="1"/>
+					</Anchors>
+				</Texture>
+				<Texture name="$parentBorderBottom" file="Interface\AddOns\!Blizzard_DeathRecap\compat\Interface\RaidFrame\RaidBorder-BottomMiddle" horizTile="true">
+					<Size x="0" y="16"/>
+					<Anchors>
+						<Anchor point="BOTTOMLEFT" relativeTo="$parentBorderBottomLeft" relativePoint="BOTTOMRIGHT" x="0" y="-4"/>
+						<Anchor point="BOTTOMRIGHT" relativeTo="$parentBorderBottomRight" relativePoint="BOTTOMLEFT" x="0" y="-4"/>
+					</Anchors>
+				</Texture>
+				<Texture name="$parentBorderLeft" file="Interface\AddOns\!Blizzard_DeathRecap\compat\Interface\RaidFrame\RaidBorder-Left" vertTile="true">
+					<Size x="16" y="0"/>
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeTo="$parentBorderTopLeft" relativePoint="BOTTOMLEFT" x="-1" y="0"/>
+						<Anchor point="BOTTOMLEFT" relativeTo="$parentBorderBottomLeft" relativePoint="TOPLEFT" x="-1" y="0"/>
+					</Anchors>
+				</Texture>
+				<Texture name="$parentBorderRight" file="Interface\AddOns\!Blizzard_DeathRecap\compat\Interface\RaidFrame\RaidBorder-Right" vertTile="true">
+					<Size x="16" y="0"/>
+					<Anchors>
+						<Anchor point="TOPRIGHT" relativeTo="$parentBorderTopRight" relativePoint="BOTTOMRIGHT" x="2" y="0"/>
+						<Anchor point="BOTTOMRIGHT" relativeTo="$parentBorderBottomRight" relativePoint="TOPRIGHT" x="2" y="0"/>
+					</Anchors>
+				</Texture>
+			</Layer>
+			<Layer level="BACKGROUND">
+				<Texture name="$parentBackground" parentKey="Background">
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeTo="$parentBorderTopLeft" relativePoint="BOTTOMRIGHT" x="-24" y="26"/>
+						<Anchor point="BOTTOMRIGHT" relativeTo="$parentBorderBottomRight" relativePoint="TOPLEFT" x="24" y="-23"/>
+					</Anchors>
+					<Color r="0" g="0" b="0" a="0.80"/>
+				</Texture>
+			</Layer>
+			<Layer level="BORDER">
+				<Texture parentKey="BackgroundInnerGlow" file="Interface\AddOns\!Blizzard_DeathRecap\compat\Interface\Durability\DeathRecap" alpha="0.6">
+					<TexCoords left="0.00195312" right="0.580078" top="0.00390625" bottom="0.996094"/>
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeTo="$parentBackground" relativePoint="TOPLEFT"/>
+						<Anchor point="BOTTOMRIGHT" relativeTo="$parentBackground" relativePoint="BOTTOMRIGHT"/>
+					</Anchors>
+				</Texture>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString parentKey="Title" inherits="GameFontNormal" text="DEATH_RECAP_TITLE">
+					<Anchors>
+						<Anchor point="TOPLEFT" x="12" y="-9"/>
+					</Anchors>
+				</FontString>
+				<Texture parentKey="Divider" file="Interface\AddOns\!Blizzard_DeathRecap\compat\Interface\Common\UI-TooltipDivider">
+					<Size x="0" y="12"/>
+					<Anchors>
+						<Anchor point="TOPLEFT" x="4" y="-20"/>
+						<Anchor point="TOPRIGHT" x="-4" y="-20"/>
+					</Anchors>
+				</Texture>
+
+				<FontString parentKey="Unavailable" inherits="GameFontNormal" text="DEATH_RECAP_UNAVAILABLE">
+					<Anchors>
+						<Anchor point="CENTER"/>
+					</Anchors>
+				</FontString>
+			</Layer>
+		</Layers>
+		<Frames>
+			<Button parentKey="CloseXButton" inherits="UIPanelCloseButton">
+				<Anchors>
+					<Anchor point="TOPRIGHT" x="2" y="1"/>
+				</Anchors>
+			</Button>
+			<Button parentKey="DragButton">
+				<Anchors>
+					<Anchor point="TOPLEFT"/>
+					<Anchor point="BOTTOMRIGHT" relativePoint="TOPRIGHT" x="0" y="-32"/>
+				</Anchors>
+				<Scripts>
+					<OnLoad>
+						self:RegisterForDrag("LeftButton");
+					</OnLoad>
+					<OnDragStart>
+						self:GetParent():StartMoving();
+					</OnDragStart>
+					<OnDragStop>
+						self:GetParent():StopMovingOrSizing();
+					</OnDragStop>
+				</Scripts>
+			</Button>
+			<Frame name="$parentRecap1" parentKey="Recap1" inherits="DeathRecapEntryTemplate">
+				<Anchors>
+					<Anchor point="BOTTOMLEFT" x="16" y="64"/>
+				</Anchors>
+				<Layers>
+					<Layer level="ARTWORK">
+						<Texture parentKey="tombstone" file="Interface\AddOns\!Blizzard_DeathRecap\compat\Interface\Durability\DeathRecap">
+							<Size x="15" y="20"/>
+							<TexCoords left="0.658203" right="0.6875" top="0.00390625" bottom="0.0820312"/>
+							<Anchors>
+								<Anchor point="RIGHT" relativeTo="$parentDamageInfoAmount" relativePoint="LEFT" x="-10" y="0"/>
+							</Anchors>
+						</Texture>
+					</Layer>
+				</Layers>
+			</Frame>
+			<Frame name="$parentRecap2" parentKey="Recap2" inherits="DeathRecapEntryTemplate">
+				<Anchors>
+					<Anchor point="BOTTOM" relativeTo="$parentRecap1" relativePoint="TOP" x="0" y="14"/>
+				</Anchors>
+			</Frame>
+			<Frame name="$parentRecap3" parentKey="Recap3" inherits="DeathRecapEntryTemplate">
+				<Anchors>
+					<Anchor point="BOTTOM" relativeTo="$parentRecap2" relativePoint="TOP" x="0" y="14"/>
+				</Anchors>
+			</Frame>
+			<Frame name="$parentRecap4" parentKey="Recap4" inherits="DeathRecapEntryTemplate">
+				<Anchors>
+					<Anchor point="BOTTOM" relativeTo="$parentRecap3" relativePoint="TOP" x="0" y="14"/>
+				</Anchors>
+			</Frame>
+			<Frame name="$parentRecap5" parentKey="Recap5" inherits="DeathRecapEntryTemplate">
+				<Anchors>
+					<Anchor point="BOTTOM" relativeTo="$parentRecap4" relativePoint="TOP" x="0" y="14"/>
+				</Anchors>
+			</Frame>
+			<Button parentKey="CloseButton" inherits="UIPanelButtonTemplate" text="CLOSE">
+				<Size x="144" y="21"/>
+				<Anchors>
+					<Anchor point="BOTTOM" x="0" y="15"/>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						HideUIPanel(DeathRecapFrame);
+					</OnClick>
+				</Scripts>
+			</Button>
+		</Frames>
+		<Scripts>
+			<OnHide function="DeathRecapFrame_OnHide"/>
+		</Scripts>
+	</Frame>
+</Ui>

@@ -1,0 +1,16 @@
+## X-GitHub-Repository: https://github.com/Sinus-Iridum/Blizzard-DeathRecap-WotLK
+## X-GitHub: https://github.com/Sinus-Iridum
+## Interface: 30300
+## Title: Blizzard DeathRecap
+## Version: 1.00.000
+## X-Fork-Version: 1.00.001
+## X-DeathRecapBuild: WotLK 3.3.5a v1.00.001
+## X-Original-Interface: 60200
+## X-Fork-Author: Sinus_Iridum
+## X-Maintainer: Sinus_Iridum
+# Secure: 1
+### LoadOnDemand: 1
+compat\compat.xml
+
+Blizzard_DeathRecap.xml
+Localization.lua

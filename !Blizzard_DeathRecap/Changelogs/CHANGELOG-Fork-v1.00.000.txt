@@ -1,0 +1,4 @@
+Blizzard_DeathRecap v1.00.000
+
+- Adapted the add-on for interface 30300 and sent messages directly to the chat frame
+  to fix an incompatible chat event call.
